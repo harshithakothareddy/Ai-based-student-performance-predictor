@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Records</h2>
+<table>
+<tr>
+    <th>Name</th><th>Math</th><th>Physics</th><th>Chemistry</th><th>Attendance</th><th>Risk</th>
+</tr>
+{% for s in students %}
+<tr>
+    <td>{{ s['Name'] }}</td>
+    <td>{{ s['Math'] }}</td>
+    <td>{{ s['Physics'] }}</td>
+    <td>{{ s['Chemistry'] }}</td>
+    <td>{{ s['Attendance'] }}</td>
+    <td>{{ s['Risk'] }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

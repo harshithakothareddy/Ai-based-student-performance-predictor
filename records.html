@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="records-wrapper">
+    <div class="records-header">
+        <h2>Student Performance Records</h2>
+        
+        <form action="{{ url_for('delete_all') }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete ALL students?')">
+                <i class="fa-solid fa-trash-can"></i> Clear All Data
+            </button>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Math</th>
+                    <th>Physics</th>
+                    <th>Chemistry</th>
+                    <th>Attendance</th>
+                    <th>Risk Prediction</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if not students %}
+                <tr>
+                    <td colspan="7" class="empty-state">No student records found. Click 'Add Student' to begin.</td>
+                </tr>
+                {% endif %}
+                
+                {% for s in students %}
+                <tr>
+                    <td class="font-medium">{{ s['Name'] }}</td>
+                    <td>{{ s['Math'] }}</td>
+                    <td>{{ s['Physics'] }}</td>
+                    <td>{{ s['Chemistry'] }}</td>
+                    <td>{{ s['Attendance'] }}%</td>
+                    <td>
+                        {% if 'Low' in s['Risk'] %}
+                            <span class="badge badge-success">{{ s['Risk'] }}</span>
+                        {% elif 'Medium' in s['Risk'] %}
+                            <span class="badge badge-warning">{{ s['Risk'] }}</span>
+                        {% else %}
+                            <span class="badge badge-danger">{{ s['Risk'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="actions-cell">
+                        <a href="{{ url_for('dashboard', name=s['Name']) }}" class="btn-icon btn-view" title="View Analytics">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </a>
+                        <form action="{{ url_for('delete_student', name=s['Name']) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn-icon btn-delete" title="Delete Student" onclick="return confirm('Delete {{ s['Name'] }}?')">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

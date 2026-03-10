@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to EduPredict</h1>
+        <p>A smart, AI-driven platform for tracking student performance and predicting academic risk using Machine Learning.</p>
+        
+        <div class="hero-buttons">
+            <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Add New Student
+            </a>
+            <a href="{{ url_for('records') }}" class="btn btn-secondary">
+                <i class="fa-solid fa-chart-bar"></i> View Analytics
+            </a>
+        </div>
+    </div>
+    <div class="hero-graphics">
+        <div class="floating-card c1">
+            <i class="fa-solid fa-flask"></i>
+            <span>Chemistry</span>
+        </div>
+        <div class="floating-card c2">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Mathematics</span>
+        </div>
+        <div class="floating-card c3">
+            <i class="fa-solid fa-atom"></i>
+            <span>Physics</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

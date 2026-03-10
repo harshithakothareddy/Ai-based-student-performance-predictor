@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>Add Student Record</h2>
+            <p>Enter individual subject marks and attendance to predict risk level.</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('add_student') }}" class="animated-form">
+            <div class="form-group">
+                <label for="name">Student Name</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="name" name="name" placeholder="E.g. John Doe" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="math">Math Marks</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                        <input type="number" id="math" name="math" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                </div>
+                
+                <div class="form-group half">
+                    <label for="physics">Physics Marks</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-atom"></i>
+                        <input type="number" id="physics" name="physics" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="chemistry">Chemistry Marks</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-flask"></i>
+                        <input type="number" id="chemistry" name="chemistry" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                </div>
+                
+                <div class="form-group half">
+                    <label for="attendance">Attendance (%)</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <input type="number" id="attendance" name="attendance" placeholder="0-100" min="0" max="100" required>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary submit-btn">
+                Generate Prediction <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

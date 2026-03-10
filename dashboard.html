@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="dashboard-header">
+        <h2>{{ student['Name'] }}'s Dashboard</h2>
+        <a href="{{ url_for('records') }}" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Back to Records
+        </a>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Stats Cards -->
+        <div class="stat-card">
+            <div class="stat-icon math-bg"><i class="fa-solid fa-calculator"></i></div>
+            <div class="stat-info">
+                <h3>Math</h3>
+                <p>{{ student['Math'] }} / 100</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon physics-bg"><i class="fa-solid fa-atom"></i></div>
+            <div class="stat-info">
+                <h3>Physics</h3>
+                <p>{{ student['Physics'] }} / 100</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon chemistry-bg"><i class="fa-solid fa-flask"></i></div>
+            <div class="stat-info">
+                <h3>Chemistry</h3>
+                <p>{{ student['Chemistry'] }} / 100</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon attendance-bg"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-info">
+                <h3>Attendance</h3>
+                <p>{{ student['Attendance'] }}%</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-main">
+        <!-- Chart Section -->
+        <div class="chart-container">
+            <h3>Performance Analysis</h3>
+            <div class="canvas-wrapper">
+                <canvas id="marksChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Risk Assessment Panel -->
+        <div class="risk-panel">
+            <h3>Overall Assessment</h3>
+            
+            <div class="circle-progress">
+                <div class="circle-inner">
+                    <span class="avg-score">{{ avg }}%</span>
+                    <span class="avg-label">Average</span>
+                </div>
+            </div>
+
+            <div class="risk-result">
+                <h4>AI Prediction:</h4>
+                {% if 'Low' in student['Risk'] %}
+                    <div class="risk-badge badge-success"><i class="fa-solid fa-shield-check"></i> {{ student['Risk'] }}</div>
+                    <p class="risk-desc">Excellent performance. Keep it up!</p>
+                {% elif 'Medium' in student['Risk'] %}
+                    <div class="risk-badge badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{ student['Risk'] }}</div>
+                    <p class="risk-desc">Doing okay, but can definitely improve core subjects.</p>
+                {% else %}
+                    <div class="risk-badge badge-danger"><i class="fa-solid fa-circle-exclamation"></i> {{ student['Risk'] }}</div>
+                    <p class="risk-desc">Critical attention required. Needs more study hours instantly.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('marksChart').getContext('2d');
+        
+        // Define colors based on subject
+        const mathColor = 'rgba(56, 189, 248, 0.8)';
+        const mathBorder = 'rgb(14, 165, 233)';
+        
+        const physicsColor = 'rgba(167, 139, 250, 0.8)';
+        const physicsBorder = 'rgb(139, 92, 246)';
+        
+        const chemistryColor = 'rgba(52, 211, 153, 0.8)';
+        const chemistryBorder = 'rgb(16, 185, 129)';
+        
+        const avgColor = 'rgba(251, 191, 36, 0.8)';
+        const avgBorder = 'rgb(245, 158, 11)';
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Math', 'Physics', 'Chemistry', 'Overall Average'],
+                datasets: [{
+                    label: 'Score',
+                    data: [
+                        {{ student['Math'] }}, 
+                        {{ student['Physics'] }}, 
+                        {{ student['Chemistry'] }},
+                        {{ avg }}
+                    ],
+                    backgroundColor: [mathColor, physicsColor, chemistryColor, avgColor],
+                    borderColor: [mathBorder, physicsBorder, chemistryBorder, avgBorder],
+                    borderWidth: 2,
+                    borderRadius: 6,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        position: 'average',
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleFont: { size: 14, family: "'Inter', sans-serif" },
+                        bodyFont: { size: 14, family: "'Inter', sans-serif" },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: 'rgba(226, 232, 240, 0.5)' },
+                        ticks: { font: { family: "'Inter', sans-serif" } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: "'Inter', sans-serif", weight: 500 } }
+                    }
+                },
+                animation: {
+                    duration: 1500,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
